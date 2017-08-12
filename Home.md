@@ -1,1 +1,64 @@
-Welcome to the rasn1 wiki!
+RASN1 is a pure ruby library to handle ASN.1-encoded data.
+
+RASN1 eases writing of ASN.1 definitions. These definitions may be used as parsers or/and encoders.
+
+## Define
+
+The `RASN1::Model` is the base class to define a model.
+
+You may define a simple model:
+
+```ruby
+#  seq ::= SEQUENCE {
+#            present BOOLEAN,
+#            value   INTEGER OPTIONAL
+#          }
+class SimpleModel < RASN1::Model
+  sequence :seq,
+           content: [boolean(:present),
+                     integer(:value, optional: true)]
+end
+```
+or more complex ones:
+
+```ruby
+#  root ::= SEQUENCE {
+#             id   OBJECT IDENTIFER,
+#             data OCTET STRING DEFAULT "void",
+#             SEQUENCE OF SimpleModel
+#           }
+class ComplexModel < RASN1::Model
+  sequence :root,
+           content: [objectid(:id),
+                     octet_string(:data, default: "void"),
+                     sequence_of :list, SimpleModel]
+end
+```
+
+`RASN1::Model` provides methods to define most of base ASN.1 types:
+
+    boolean(name, options={})
+    integer(name, options={})
+    bit_string(name, options={})
+    octet_string(name, options={})
+    null(name, options={})
+    objectid(name, options={})
+    enumerated(name, options={})
+    utf8_string(name, options={})
+    numeric_string(name, options={})
+    printable_string(name, options={})
+    ia5string(name, options={})
+    visible_string(name, options={})
+    sequence(name, options={})
+    set(name, options={})
+    choice(name, options={})
+    any(name, options={})
+
+and also:
+
+    sequence_of(name, type, options={})
+    set_of(name, type, options={})
+
+## Parse
+
+## Encode
