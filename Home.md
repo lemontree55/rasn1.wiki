@@ -90,3 +90,6 @@ asn1[:list].value << { present: true, value: 1}
 asn1[:list].value << { present: true, value: 2}
 asn1.to_der      # => DER string
 ```
+
+## Documentation
+Complete API documentation is available at http://www.rubydoc.info/gems/rasn1
