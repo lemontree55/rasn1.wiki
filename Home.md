@@ -83,3 +83,10 @@ asn1.to_h   # => { root: { id: 155, data: "void", list: [{present: true, value: 
 ```
 
 ## Encode
+```ruby
+asn1 = ComplexModel.new
+asn1[:id] = 155
+asn1[:list].value << { present: true, value: 1}
+asn1[:list].value << { present: true, value: 2}
+asn1.to_der      # => DER string
+```
