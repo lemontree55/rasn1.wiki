@@ -31,7 +31,7 @@ class ComplexModel < RASN1::Model
   sequence :root,
            content: [objectid(:id),
                      octet_string(:data, default: "void"),
-                     sequence_of :list, SimpleModel]
+                     sequence_of(:list, SimpleModel)]
 end
 ```
 
@@ -65,5 +65,21 @@ There is also a method helper to nest a model in another one:
 
     model(name, klass)
 ## Parse
+
+Parsing is as easy as:
+```ruby
+asn1 = ComplexModel.parse der_or_ber_string
+asn1[:id].value                  # => Integer
+asn1[:data].value                # => String
+asn1[:list].value                # => Array<Hash>
+asn1[:list].value[0][:present]   # => value of Boolean from first SimpleModel in SEQUENCE OF
+asn1[:list].value[1][:present]   # => value of Boolean from second SimpleModel in SEQUENCE OF
+asn1[:list].value[1][:value]     # => value of Integer from second SimpleModel in SEQUENCE OF
+```
+
+Parsed data may also be got as a Hash:
+```ruby
+asn1.to_h   # => { root: { id: 155, data: "void", list: [{present: true, value: 1}, {present: true, value: 2}] } }
+```
 
 ## Encode
