@@ -59,6 +59,11 @@ and also:
     sequence_of(name, type, options={})
     set_of(name, type, options={})
 
+For `options`, see [RASN1::Types::Base documentation](http://www.rubydoc.info/gems/rasn1/RASN1/Types/Base#initialize-instance_method). `type` is a Class, subclass of `RASN1::Model` or `RASN1::Types::Base`.
+
+There is also a method helper to nest a model in another one:
+
+    model(name, klass)
 ## Parse
 
 ## Encode
