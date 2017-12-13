@@ -72,9 +72,9 @@ asn1 = ComplexModel.parse der_or_ber_string
 asn1[:id].value                  # => Integer
 asn1[:data].value                # => String
 asn1[:list].value                # => Array<Hash>
-asn1[:list].value[0][:present]   # => value of Boolean from first SimpleModel in SEQUENCE OF
-asn1[:list].value[1][:present]   # => value of Boolean from second SimpleModel in SEQUENCE OF
-asn1[:list].value[1][:value]     # => value of Integer from second SimpleModel in SEQUENCE OF
+asn1[:list][0][:present]         # => value of Boolean from first SimpleModel in SEQUENCE OF
+asn1[:list][1][:present]         # => value of Boolean from second SimpleModel in SEQUENCE OF
+asn1[:list][1][:value]           # => value of Integer from second SimpleModel in SEQUENCE OF
 ```
 
 Parsed data may also be got as a Hash:
@@ -86,8 +86,8 @@ asn1.to_h   # => { root: { id: 155, data: "void", list: [{present: true, value: 
 ```ruby
 asn1 = ComplexModel.new
 asn1[:id] = 155
-asn1[:list].value << { present: true, value: 1}
-asn1[:list].value << { present: true, value: 2}
+asn1[:list] << { present: true, value: 1}
+asn1[:list] << { present: true, value: 2}
 asn1.to_der      # => DER string
 ```
 
