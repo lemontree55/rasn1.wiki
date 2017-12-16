@@ -66,6 +66,8 @@ There is also a method helper to nest a model in another one:
     model(name, klass)
 ## Parse
 
+### Parsing with a model
+
 Parsing is as easy as:
 ```ruby
 asn1 = ComplexModel.parse der_or_ber_string
@@ -81,6 +83,18 @@ Parsed data may also be got as a Hash:
 ```ruby
 asn1.to_h   # => { root: { id: 155, data: "void", list: [{present: true, value: 1}, {present: true, value: 2}] } }
 ```
+
+### Parsing without model
+
+With RASN1, a DER/BER string may also be parsed without predefined model:
+
+```ruby
+RASN1.parse(der)    #=> RASN1::Types::Base
+```
+
+This method is simpler than using a model, but it is also more restricted:
+* SEQUENCE OF and SET OF will never be parsed, as they have same tag as SEQUENCE and SET, respectively,
+* real type of tagged types cannot be guessed, so a `RASN1::Types::Base` will be generated. More, value of such types will not be parsed (in case of SEQUENCE, SET of explicit tagged types) as RASN1 cannot guessed this tag contains another ASN.1 values.
 
 ## Encode
 ```ruby
