@@ -1,11 +1,11 @@
 ## DER encoding
 
-RASN.1 can inly encode ASN.1 data to DER encoding, But, as DER encoding is a subset of
+RASN.1 can only encode ASN.1 data to DER encoding. But, as DER encoding is a subset of
 BER one, RASN.1 produces outputs which may be read as BER data.
 
 ## How to encode ASN.1 data - simple way
 
-Take as ASN.1 grammar, by example: 
+Let's take an ASN.1 grammar, for example: 
 
 ```
 seq ::= SEQUENCE {
@@ -54,15 +54,15 @@ not be encoded in DER string:
 ```ruby
 value = RASN1::Types::Integer.new(default: 0)
 value.value = 1
-seq.to_der   #=> "\x30\x08\x01\x01\xFF\x02\x01\x01"
+value.to_der   #=> "x02\x01\x01"
 
 value.value = 0
-seq.to_der   #=> "\x30\x03\x01\x01\xFF"
+value.to_der   #=> ""
 ```
 
 ### Tagged values
 
-Tagged values may also be defined. Take an example from X.509 certificates. Such a
+Tagged values may also be defined. Let's take an example from X.509 certificates. Such a
 certificate have a version number, defined this way:
 
 ```
@@ -99,8 +99,8 @@ ver.to_der     # => "\xA0\x03\x02\x01\x02"
 ```
 
 Here, our contructed tag is `A0`, where 0 is our tag, and `A` means CONSTRUCTED type in
-CONTEXT class. `03` is the lmength of the tagged value, ans its value is `020102`.
-This value is a new ASN.1 tag : an INTEGER (`02`) consisting one 1 byte `01`. Its value
+CONTEXT class. `03` is the length of the tagged value, and its value is `020102`.
+This value is also an ASN.1 tag : an INTEGER (`02`) consisting one 1 byte (`01`). Its value
 is `02`. So we have out version of value 2 (i.e. `v3`) in an explicit tagged value.
 
 RASN1 also supports implicit tagged values: use `implicit` option.
@@ -119,7 +119,7 @@ about SEQUENCE OF, but SET OF works exactly the same way.
 
 PRIMITIVE types are ASN.1 basic types but SEQUENCE, SET, SEQUENCE OF and SET OF.
 
-Take a simple example: a sequence of integers, defined this way in ASN.1 notation:
+Let's take a simple example: a sequence of integers, defined this way in ASN.1 notation:
 
 ```
 Integers ::= SEQUENCE OF INTEGER
@@ -152,9 +152,9 @@ For this ASN.1 definition:
 example ::= SEQUENCE OF MyType
 
 MyType ::= SEQUENCE {
-             id     INTEGER,
-			 data   OCTET STRING
-		   }
+               id     INTEGER,
+               data   OCTET STRING
+           }
 ```
 
 We have this ruby code:
