@@ -23,7 +23,7 @@ irb> RASN1.parse("\x30\x06\x01\x01\x00\x02\x01\x10")
 DER string encodes a SEQUENCE containing a BOOLEAN with  value FALSE, and an INTEGER
 with value 16.
 
-Unknown tagsvalues (such as tagged values) will be decoded using `RASN1::Types::Base`
+Unknown tag values (such as tagged values) will be decoded using `RASN1::Types::Base`
 class.
 
 `RASN1.parse` is quite basic: it decodes binary ASN.1 stream without checking types.
@@ -42,7 +42,7 @@ seq.value << RASN1::Types::Integer.new
 seq.parse!(der_string)
 ```
 
-`#parse!` updates `seq` and others RASN1 objects on which it is pointing. It also will
+`#parse!` updates `seq` and others RASN1 objects on which it is pointing to. It also will
 raise on unexpected tag:
 
 ```ruby
@@ -101,7 +101,7 @@ tbs_cert.value << RASN1::Types::BitString.new(implicit: 1, class: :context, opti
 Here, `constructed` option is set to `true` because all tagged value are defined as
 CONSTRUCTED in X.509.
 
-Explicit tagged values may also be parsed. By example, version element of TBSCertificate
+Explicit tagged values may also be parsed. For example, version element of TBSCertificate
 is defined as:
 
 ```
