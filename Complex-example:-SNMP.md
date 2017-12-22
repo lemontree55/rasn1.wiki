@@ -1,4 +1,4 @@
-Here is a complex example based on SNMP protocol:
+Here is a complex Model example based on SNMP protocol:
 
 ```ruby
 # Class to handle SNMP VarBind
