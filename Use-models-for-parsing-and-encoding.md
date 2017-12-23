@@ -1,7 +1,7 @@
 Models and how to define them are explained in [[About models]] page. You should read it
 first.
 
-## Model used
+## Used models
 
 From ASN1. definition:
 
@@ -12,9 +12,9 @@ seq ::= SEQUENCE {
         }
 
 root ::= SEQUENCE {
-           id   OBJECT IDENTIFER,
-           data OCTET STRING DEFAULT "void",
-           SEQUENCE OF seq
+           id    OBJECT IDENTIFER,
+           data  OCTET STRING DEFAULT "void",
+           list  SEQUENCE OF seq
          }
 ```
 
@@ -45,7 +45,7 @@ Using our previously defined models, parsing is as easy as:
 asn1 = Root.parse(der_string)
 ```
 
-`asn1` is then a `Root` object. Ass `Root` is a subclass of `RASN1::Model`, access to
+`asn1` is then a `Root` object. As `Root` is a subclass of `RASN1::Model`, access to
 elements may be done through `#[]` method:
 
 ```ruby
@@ -153,15 +153,16 @@ end
 ### CHOICE object
 
 CHOICE is a special ASN.1 object. It permits to enable multiple types for a value, but
-only one this type may be used in a record. When a data with a CHOICE is encoded, only
+only one of these types may be used in a record. When a data with a CHOICE is encoded, only
 selected type is encoded: CHOICE is not embedded in DER string.
 
 Let's take an example:
 
 ```
 MyType ::= CHOICE {
-           integer        INTEGER,
-           string         PRINTABLE STRING }
+               integer        INTEGER,
+               string         PRINTABLE STRING
+           }
 ```
 
 `MyType` is a type giving choice between an integer or a string. Equivalent RASN1 model
