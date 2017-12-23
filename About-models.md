@@ -1,9 +1,9 @@
-RASN1 models helps to define complex ASN.1 grammar. They may be used to parse DER or BER
+RASN1 models help to define complex ASN.1 grammar. They may be used to parse DER or BER
 strings, to encode data into DER format, or both.
 
 ## Define models
 
-The `RASN1::Model` is the base class to define a model. All you custom models should
+The `RASN1::Model` is the base class to define a model. All your custom models should
 be subclasses of `RASN1::Model`.
 
 ### Simple example
@@ -43,9 +43,9 @@ defined `seq` type:
 
 ```
 root ::= SEQUENCE {
-           id   OBJECT IDENTIFER,
-           data OCTET STRING DEFAULT "void",
-           SEQUENCE OF seq
+           id    OBJECT IDENTIFER,
+           data  OCTET STRING DEFAULT "void",
+           list  SEQUENCE OF seq
          }
 ```
 
@@ -79,8 +79,8 @@ To define models, some helpers are provided, one per supported ASN.1 object:
     enumerated(name, options={})
     utf8_string(name, options={})
     numeric_string(name, options={})
-    printablestring(name, options={})
-    ia5string(name, options={})
+    printable_string(name, options={})
+    ia5_string(name, options={})
     visible_string(name, options={})
     sequence(name, options={})
     set(name, options={})
