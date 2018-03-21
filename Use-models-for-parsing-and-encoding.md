@@ -3,7 +3,7 @@ first.
 
 ## Used models
 
-From ASN1. definition:
+From following ASN1. definitions:
 
 ```
 seq ::= SEQUENCE {
@@ -99,7 +99,7 @@ asn1 = Root.new(id: 153, data: 'non-void')
 
 ## Adanced topics
 
-Some models may be created with some advanced objets, which have some special features:
+Some models may be created with some advanced objects, which have some special features:
 ANY and CHOICE objects.
 
 ### ANY object
@@ -116,7 +116,7 @@ VarBind ::= SEQUENCE {
 ```
 
 `VarBind` is a variable binding, i.e. an association between a variable name (here an
-OBJECT IDENTIFIER) and a variable value. The kind of value depends on variable name: some
+OBJECT IDENTIFIER) and a variable value. The kind of `value` depends on `name`: some
 may be an INTEGER, and some others an OCTET STRING, for example.
 
 `RASN1::Types::Any` class accepts any RASN1 type as value. More, if its value is `nil`,
@@ -178,7 +178,7 @@ end
 A `RASN1::Types::Choice` has some specific methods:
 
 * `#chosen` attribute may get or set chosen type,
-* `#chosen_value` method is a shortcut to select type in choice.
+* `#chosen_value` method is a shortcut to selected type in choice.
 
 #### Parse a CHOICE object
 
@@ -207,7 +207,7 @@ mt = MyType.new
 mt.chosen = 0   # integer is first element of content array
 ```
 
-Then chosen value may set accordingly with its type:
+Then chosen value may be set accordingly with its type:
 
 ```ruby
 mt.set_chosen_value 145
