@@ -5,7 +5,7 @@ From Wikipedia:
 >broadly used in telecommunications and computer networking, and also in
 >cryptography.
 
-ASN.1 is a notation independent of the way data are encoded. Encoding are
+ASN.1 is a notation independent of the way data are encoded. Encodings are
 specified in Encoding Rules.
 
 The most used encoding rules are BER (Basic Encoding Rules) and DER
