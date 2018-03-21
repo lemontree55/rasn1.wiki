@@ -51,7 +51,7 @@ raise on unexpected tag:
 seq.parse!("\x31\x06\x01\x01\x00\x02\x01\x10")
 ```
 
-RASN1 may parse binary strings with absent fields, it these fields are defined as optional
+RASN1 may parse binary strings with absent fields, if these fields are defined as optional
 or have a default value:
 
 ```ruby
