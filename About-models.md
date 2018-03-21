@@ -1,4 +1,4 @@
-RASN1 models help to define complex ASN.1 grammar. They may be used to parse DER or BER
+RASN1 models help to define complex ASN.1 grammars. They may be used to parse DER or BER
 strings, to encode data into DER format, or both.
 
 ## Define models
@@ -33,7 +33,7 @@ predefined class methods to refine our model:
 * `sequence` defines a SEQUENCE object, named `seq`, and whose content is defined this
   way:
     * `boolean` defines a BOOLEAN object named `present`,
-	* `integer` defines an INTEGER object, names `value`, and which is optional.
+	* `integer` defines an INTEGER object, named `value`, and which is optional.
 
 
 ### More complex example
@@ -63,8 +63,8 @@ end
 Here, `Root` class is a model defined by:
 * a SEQUENCE root element, named `root`, and containing:
     * an OBJECT ID object, named `id`,
-	* an OCTET STRING object, named `data` and whose default value is `"void"`,
-	* and a SEQUENCE OF object, names `list`, which is a sequence of Seq objects.
+    * an OCTET STRING object, named `data` and whose default value is `"void"`,
+    * and a SEQUENCE OF object, named `list`, which is a sequence of Seq objects.
 
 ### Model helpers
 
