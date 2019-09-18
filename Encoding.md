@@ -101,7 +101,7 @@ ver.to_der     # => "\xA0\x03\x02\x01\x02"
 Here, our contructed tag is `A0`, where 0 is our tag, and `A` means CONSTRUCTED type in
 CONTEXT class. `03` is the length of the tagged value, and its value is `020102`.
 This value is also an ASN.1 tag : an INTEGER (`02`) consisting one 1 byte (`01`). Its value
-is `02`. So we have out version of value 2 (i.e. `v3`) in an explicit tagged value.
+is `02`. So we have our version of value 2 (i.e. `v3`) in an explicit tagged value.
 
 RASN1 also supports implicit tagged values: use `implicit` option.
 
