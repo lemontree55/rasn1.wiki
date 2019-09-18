@@ -192,8 +192,10 @@ mt = MyType.parse(print_str_der)
 # get type index in content array of choice
 mt.chosen                        #=> 1
 # Get parsed type (here, mt.root is a shortcut for mt[:my_type])
-mt.root.value[mt.chosen_value]   #=> RASN1::Types::PrintableString
+mt.root.value[mt.chosen]   #=> RASN1::Types::PrintableString
 # Get parsed value
+mt.root.value[mt.chosen].value   #=> String
+#    or
 mt.chosen_value                  #=> String
 ```
 
