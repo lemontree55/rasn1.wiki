@@ -126,6 +126,14 @@ tbs_cert.value[0].to_i     # => 2
 tbs_cert.value[0].value    # => 'v3'
 ```
 
+Since v0.7.0, elements of Sequence may be accessed trough `#[]`:
+
+```ruby
+tbs_cert[0]   #=> RASN1::Types::Enumerated
+# equivalent to:
+tbs_cert.value[0]
+```
+
 ### Dig deeper
 
 Checking expected tags this way quickly becomes tedious. A more powerful way is using
