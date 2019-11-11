@@ -73,6 +73,18 @@ asn1[:list][0][:value]        # => RASN1::Types::Integer
 asn1[:list][0][:value].value  # => Integer
 ```
 
+Since v0.7.0, subelement's value of a model may be accessed through their name using `#value`:
+
+```ruby
+asn1.value(:id)  #=> String
+```
+
+`#value` can take care of SEQUENCE/SET OF elements. Following example will return value of `present` element of first item in `list` element from Root model.
+
+```ruby
+asn1.value(:list, 0, :present)  # => Boolean
+```
+
 Parsed data may also be got as a Hash:
 
 ```ruby
