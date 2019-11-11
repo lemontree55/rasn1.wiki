@@ -27,10 +27,10 @@ root ::= SEQUENCE {
 we define our models:
 
 ```ruby
-class BlobType < RAS1::Model
+class BlobType < RASN1::Model
   sequence :blob_type,
            content: [integer(:n1),
-                     octet_string(n2)]
+                     octet_string(:n2)]
 end
 
 class Seq < RASN1::Model
