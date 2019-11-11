@@ -6,6 +6,11 @@ first.
 From following ASN1. definitions:
 
 ```
+blob_type ::= SEQUENCE {
+                n1 INTEGER,
+                n2 OCTET STRING
+              }
+
 seq ::= SEQUENCE {
           present BOOLEAN,
           value   INTEGER OPTIONAL
@@ -14,6 +19,7 @@ seq ::= SEQUENCE {
 root ::= SEQUENCE {
            id    OBJECT IDENTIFER,
            data  OCTET STRING DEFAULT "void",
+           blob blob_type,
            list  SEQUENCE OF seq
          }
 ```
@@ -21,6 +27,12 @@ root ::= SEQUENCE {
 we define our models:
 
 ```ruby
+class BlobType < RAS1::Model
+  sequence :blob_type,
+           content: [integer(:n1),
+                     octet_string(n2)]
+end
+
 class Seq < RASN1::Model
   sequence :seq,
            content: [boolean(:present),
@@ -31,11 +43,12 @@ class Root < RASN1::Model
   sequence :root,
            content: [objectid(:id),
                      octet_string(:data, default: "void"),
+                     model(:blob, BlobType),
                      sequence_of(:list, Seq)]
 end
 ```
 
-These 2 models will be used as examples in this document.
+These 3 models will be used as examples in this document.
 
 ## Parse with models
 
@@ -53,6 +66,9 @@ asn1[:id]              #=> RASN1::Types::ObjectId
 asn1[:id].value        #=> String
 asn1[:data]            #=> RASN1::Types::OctetString
 asn1[:data].value      #=> String
+asn1[:blob]            #=> BlobType
+asn1[:blob][:n2]       #=> RASN1::Types::OctetString
+asn1[:blob][:n2].value #=> String
 asn1[:list]            #=> RASN1::Types::SequenceOf
 asn1[:list].value      #=> Array
 ```
@@ -77,12 +93,15 @@ Since v0.7.0, subelement's value of a model may be accessed through their name u
 
 ```ruby
 asn1.value(:id)  #=> String
+asn1.value(:n2)  #=> String, equivalent to asn1[:blob][:n2].value
 ```
 
 `#value` can take care of SEQUENCE/SET OF elements. Following example will return value of `present` element of first item in `list` element from Root model.
 
 ```ruby
 asn1.value(:list, 0, :present)  # => Boolean
+# equivalent to:
+asn1[:list][0][:present].value
 ```
 
 Parsed data may also be got as a Hash:
