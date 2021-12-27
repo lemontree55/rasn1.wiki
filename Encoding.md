@@ -19,7 +19,7 @@ First, we have to create objects to represent this structure:
 ```ruby
 present = RASN1::Types::Boolean.new
 value = RASN1::Types::Integer.new(optional: true)
-seq = RASN1::Types::Sequence.new([present, value])
+seq = RASN1::Types::Sequence.new(value: [present, value])
 ```
 
 Here, `seq` object is a SEQUENCE containing a BOOLEAN (`present` object) and an INTEGER
@@ -162,7 +162,7 @@ We have this ruby code:
 ```ruby
 id = RASN1::Types::Integer.new
 data = RASN1::Types::OctetString.new
-my_type = RASN1::Types::Sequence.new([id, data])
+my_type = RASN1::Types::Sequence.new(value: [id, data])
 example = RASN1::Types::SequenceOf.new(my_type)
 ```
 
