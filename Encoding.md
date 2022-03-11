@@ -134,7 +134,9 @@ integers = RASN1::Types::SequenceOf.new(RASN1::Types::Integer)
 You may set SEQUENCE OF content this way:
 
 ```ruby
-integers << [1, 2, 3]
+integers << RASN1::Types::Integer.new(value: 1)
+integers << 2  # a RASN1::Types::Integer is automatically inferred from Ruby integer
+integers << 3
 integers.to_der   #=> "\x30\x09\x02\x01\x01\x02\x01\x02\x02\x01\x03"
 ```
 
