@@ -35,6 +35,7 @@ predefined class methods to refine our model:
     * `boolean` defines a BOOLEAN object named `present`,
 	* `integer` defines an INTEGER object, named `value`, and which is optional.
 
+In a model, each element must be defined by a unique name.
 
 ### More complex example
 
